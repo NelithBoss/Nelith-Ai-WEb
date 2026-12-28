@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NELITH 2027 | Official Website</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body {
+  background:#080613;
+  color:white;
+  font-family:'Noto Sans Sinhala',sans-serif;
+  overflow-x:hidden;
+}
+
+.background {
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+  radial-gradient(circle at 20% 20%,#42106c,transparent 40%),
+  radial-gradient(circle at 80% 80%,#21105c,transparent 40%),
+  #080613;
+}
+
+.orb {
+  position:fixed;
+  width:250px;
+  height:250px;
+  border-radius:50%;
+  filter:blur(90px);
+  opacity:.5;
+  z-index:-1;
+  animation:float 7s infinite alternate;
+}
+
+.orb.one {
+  background:#a020f0;
+  top:10%;
+  left:-100px;
+}
+
+.orb.two {
+  background:#3725ff;
+  bottom:0;
+  right:-100px;
+}
+
+@keyframes float {
+  to {transform:translate(100px,80px);}
+}
+
+/* NAVBAR */
+
+header {
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:100;
+  background:#080613cc;
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid #ffffff20;
+}
+
+nav {
+  max-width:1200px;
+  margin:auto;
+  padding:18px 25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo {
+  font-family:Orbitron;
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:3px;
+  color:#c084fc;
+  text-shadow:0 0 20px #a855f7;
+}
+
+.nav-links {
+  display:flex;
+  gap:25px;
+}
+
+.nav-links a {
+  text-decoration:none;
+  color:white;
+  transition:.3s;
+}
+
+.nav-links a:hover {
+  color:#c084fc;
+}
+
+.menu-btn {
+  display:none;
+  color:white;
+  background:none;
+  border:0;
+  font-size:28px;
+}
+
+/* HERO */
+
+.hero {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:120px 20px 60px;
+}
+
+.hero-content {
+  max-width:900px;
+}
+
+.tag {
+  display:inline-block;
+  padding:10px 22px;
+  border:1px solid #a855f7;
+  border-radius:40px;
+  color:#d8b4fe;
+  margin-bottom:25px;
+}
+
+.hero h1 {
+  font-family:Orbitron;
+  font-size:clamp(55px,12vw,120px);
+  font-weight:900;
+  letter-spacing:5px;
+  background:linear-gradient(90deg,#fff,#c084fc,#792cff,#ff50db);
+  background-size:300%;
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:gradient 5s infinite alternate;
+  filter:drop-shadow(0 0 25px #a855f755);
+}
+
+@keyframes gradient {
+  to {background-position:100%;}
+}
+
+.year {
+  font-family:Orbitron;
+  font-size:clamp(30px,7vw,55px);
+  color:#d8b4fe;
+  text-shadow:0 0 25px #a855f7;
+  margin:12px;
+}
+
+.hero h2 {
+  margin:20px 0;
+}
+
+.hero p {
+  color:#bbb0cb;
+  line-height:2;
+  margin-bottom:30px;
+}
+
+.buttons {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.btn {
+  display:inline-block;
+  padding:14px 25px;
+  border-radius:12px;
+  color:white;
+  text-decoration:none;
+  transition:.3s;
+  font-weight:bold;
+}
+
+.primary {
+  background:linear-gradient(120deg,#762cff,#d12cff);
+  box-shadow:0 0 25px #a855f766;
+}
+
+.secondary {
+  border:1px solid #a855f7;
+}
+
+.btn:hover {
+  transform:translateY(-5px) scale(1.05);
+}
+
+/* 3D CUBE */
+
+.scene {
+  width:140px;
+  height:140px;
+  margin:65px auto 0;
+  perspective:600px;
+}
+
+.cube {
+  width:100%;
+  height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+  animation:rotate 12s infinite linear;
+}
+
+.face {
+  position:absolute;
+  width:140px;
+  height:140px;
+  border:2px solid #d8b4fe;
+  background:#a855f733;
+  box-shadow:inset 0 0 35px #a855f755,0 0 25px #a855f755;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Orbitron;
+  font-weight:bold;
+}
+
+.front {transform:translateZ(70px);}
+.back {transform:rotateY(180deg) translateZ(70px);}
+.right {transform:rotateY(90deg) translateZ(70px);}
+.left {transform:rotateY(-90deg) translateZ(70px);}
+.top {transform:rotateX(90deg) translateZ(70px);}
+.bottom {transform:rotateX(-90deg) translateZ(70px);}
+
+@keyframes rotate {
+  to {transform:rotateX(360deg) rotateY(360deg);}
+}
+
+/* SECTIONS */
+
+section {
+  padding:90px 20px;
+}
+
+.container {
+  max-width:1100px;
+  margin:auto;
+}
+
+.title {
+  text-align:center;
+  font-size:35px;
+  margin-bottom:20px;
+}
+
+.title span {
+  color:#c084fc;
+}
+
+.subtitle {
+  text-align:center;
+  color:#aaa;
+  margin-bottom:45px;
+  line-height:2;
+}
+
+.about {
+  background:#ffffff09;
+  border:1px solid #a855f744;
+  padding:35px;
+  border-radius:20px;
+  text-align:center;
+  line-height:2.2;
+  color:#ddd;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.card {
+  padding:30px 20px;
+  text-align:center;
+  background:#ffffff0c;
+  border:1px solid #a855f744;
+  border-radius:20px;
+  transition:.4s;
+}
+
+.card:hover {
+  transform:translateY(-12px) rotateX(5deg);
+  box-shadow:0 0 30px #a855f766;
+}
+
+.emoji {
+  font-size:48px;
+  margin-bottom:18px;
+}
+
+.card h3 {
+  color:#d8b4fe;
+  margin-bottom:12px;
+}
+
+.card p {
+  color:#aaa;
+  font-size:14px;
+  line-height:2;
+}
+
+/* GALLERY */
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.gallery-item {
+  min-height:190px;
+  border:1px solid #c084fc66;
+  border-radius:18px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Orbitron;
+  background:linear-gradient(135deg,#45148a,#15102d,#a22cff);
+  transition:.4s;
+}
+
+.gallery-item:hover {
+  transform:scale(1.05);
+  box-shadow:0 0 30px #a855f755;
+}
+
+/* SOCIAL */
+
+.socials {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:18px;
+}
+
+.social {
+  display:inline-block;
+  min-width:180px;
+  padding:20px;
+  text-align:center;
+  text-decoration:none;
+  color:white;
+  background:#ffffff0c;
+  border:1px solid #a855f755;
+  border-radius:15px;
+  transition:.3s;
+}
+
+.social:hover {
+  background:#922bff;
+  transform:translateY(-6px);
+}
+
+/* CONTACT */
+
+.contact-box {
+  max-width:650px;
+  margin:auto;
+  padding:35px;
+  text-align:center;
+  background:#ffffff09;
+  border:1px solid #a855f755;
+  border-radius:20px;
+}
+
+.contact-box p {
+  color:#bbb;
+  line-height:2;
+  margin:20px 0;
+}
+
+footer {
+  text-align:center;
+  padding:30px;
+  color:#aaa;
+  border-top:1px solid #ffffff20;
+}
+
+footer span {
+  color:#c084fc;
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+
+.reveal.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:750px) {
+  .menu-btn {display:block;}
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:65px;
+    left:0;
+    width:100%;
+    padding:25px;
+    background:#100923;
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .nav-links.active {display:flex;}
+
+  .cards,.gallery {
+    grid-template-columns:1fr;
+  }
+
+  .title {font-size:28px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="orb one"></div>
+<div class="orb two"></div>
+
+<header>
+<nav>
+  <div class="logo">NELITH.</div>
+  <button class="menu-btn" id="menuBtn">☰</button>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#about">අපි ගැන</a>
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#social">Social</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+<div class="hero-content">
+
+  <div class="tag">✨ OFFICIAL NELITH WEBSITE</div>
+
+  <h1>NELITH</h1>
+
+  <div class="year">2027</div>
+
+  <h2>ඔබ සාදරයෙන් පිළිගනිමු ❤️</h2>
+
+  <p>
+    NELITH නිල වෙබ් අඩවියට සාදරයෙන් පිළිගනිමු.
+    අපගේ නවතම නිර්මාණ, වීඩියෝ සහ විශේෂ තොරතුරු
+    මෙතැනින් දැන්ම බලන්න.
+  </p>
+
+  <div class="buttons">
+    <a href="#about" class="btn primary">අපි ගැන</a>
+
+    <a href="https://www.instagram.com/nelithinsith/"
+       target="_blank" rel="noopener noreferrer"
+       class="btn secondary">
+       📸 Instagram Follow
+    </a>
+  </div>
+
+  <div class="scene">
+    <div class="cube">
+      <div class="face front">NELITH</div>
+      <div class="face back">2027</div>
+      <div class="face right">★</div>
+      <div class="face left">N</div>
+      <div class="face top">3D</div>
+      <div class="face bottom">WELCOME</div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container reveal">
+
+  <h2 class="title">අපි <span>ගැන</span></h2>
+  <p class="subtitle">WELCOME TO NELITH 2027</p>
+
+  <div class="about">
+    <h2 style="color:#c084fc;">NELITH ❤️</h2>
+
+    NELITH යනු නිර්මාණශීලීත්වය,
+    තාක්ෂණය සහ විනෝදාස්වාදය එකට
+    එකතු කරන අපගේ නිල වෙබ් අඩවියයි.
+
+    <br>
+
+    අපගේ අලුත්ම වැඩකටයුතු සමඟ
+    එකතු වී සිටින්න!
+  </div>
+
+</div>
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+<div class="container reveal">
+
+  <h2 class="title">අපගේ <span>විශේෂාංග</span></h2>
+  <p class="subtitle">NELITH වෙතින් ඔබට</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="emoji">🎵</div>
+      <h3>Music</h3>
+      <p>අලුත්ම Music සහ DJ නිර්මාණ.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎬</div>
+      <h3>Videos</h3>
+      <p>අපගේ නවතම වීඩියෝ සහ නිර්මාණ.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌐</div>
+      <h3>Online</h3>
+      <p>අප සමඟ Online එකතු වන්න.</p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+<div class="container reveal">
+
+  <h2 class="title">NELITH <span>Gallery</span></h2>
+  <p class="subtitle">අපගේ නිර්මාණ එකතුව</p>
+
+  <div class="gallery">
+    <div class="gallery-item">NELITH DJ 🎧</div>
+    <div class="gallery-item">NELITH VIDEO 🎬</div>
+    <div class="gallery-item">NELITH 3D ✨</div>
+  </div>
+
+</div>
+</section>
+
+<!-- SOCIAL MEDIA -->
+
+<section id="social">
+<div class="container reveal">
+
+  <h2 class="title">අපගේ <span>Social Media</span></h2>
+
+  <p class="subtitle">
+    අපගේ Instagram Page එක Follow කරන්න.
+  </p>
+
+  <div class="socials">
+
+    <a class="social"
+       href="https://www.instagram.com/nelithinsith/"
+       target="_blank" rel="noopener noreferrer">
+       📸 Instagram<br>@nelithinsith
+    </a>
+
+    <a class="social"
+       href="#contact">
+       ▶ YouTube<br>Coming Soon
+    </a>
+
+    <a class="social"
+       href="#contact">
+       🎵 TikTok<br>Coming Soon
+    </a>
+
+  </div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container reveal">
+
+  <h2 class="title">අපව <span>සම්බන්ධ කරගන්න</span></h2>
+
+  <p class="subtitle">THANK YOU FOR VISITING</p>
+
+  <div class="contact-box">
+    <h2 style="color:#c084fc;">THANK YOU ❤️</h2>
+
+    <p>
+      NELITH 2027 වෙබ් අඩවියට පැමිණි
+      ඔබ සැමට ස්තුතියි.
+      අප සමඟ දිගටම රැඳී සිටින්න.
+    </p>
+
+    <a href="https://www.instagram.com/nelithinsith/"
+       target="_blank" rel="noopener noreferrer"
+       class="btn primary">
+       Follow Instagram
+    </a>
+  </div>
+
+</div>
+</section>
+
+<footer>
+  © 2027 <span>NELITH</span> | All Rights Reserved ❤️
+</footer>
+
+<script>
+
+// MOBILE MENU
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+});
+
+// CLOSE MENU
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+  });
+});
+
+// SCROLL ANIMATION
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+}, {threshold:0.15});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
